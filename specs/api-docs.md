@@ -16,6 +16,7 @@ Done when every item below holds.
 - The page works without internet access: everything it needs is served by the API.
 - Both answer without a session cookie.
 - Both answer for every `NODE_ENV` value.
+- Both answer wherever the project lives, also under a folder whose name starts with a dot.
 
 ### Content of the description
 
