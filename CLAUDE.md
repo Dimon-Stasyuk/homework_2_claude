@@ -20,6 +20,10 @@ npm run format:check
 
 There are no tests and no `test` script yet.
 
+## Git
+
+Commit and push directly to `main`, with no new branches and no pull requests.
+
 ## Reuse before you write
 
 Request flow: router → `validate` → `authenticate` → controller → service (Prisma). A new endpoint follows the same layers in `src/<feature>/`.
