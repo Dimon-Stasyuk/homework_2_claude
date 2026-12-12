@@ -5,6 +5,7 @@ REST API for a personal media list (books, movies, series, games). Express 5, Pr
 ## Docs
 
 - `PRD.md`: product, users, features, business rules and open product questions. Read it before you change behaviour of an endpoint, a schema or `src/media/completion-rule.ts`, and before you decide anything it lists as an open question.
+- `ROADMAP.md`: planned tasks in priority order. Read it before you choose the next task or start a new feature.
 
 ## Checks
 
