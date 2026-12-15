@@ -14,7 +14,7 @@ Each user is one person with one private list. Users never see each other's item
 
 - **Account**: register (logs in at once), log in, log out, see the current user. The session lives in an httpOnly cookie.
 - **Media list**: create, read, update and delete own items.
-- **Listing**: paginated, newest first, with an optional filter by status and an optional order by rating (highest or lowest first; items without a rating last).
+- **Listing**: paginated, newest first, with an optional filter by status, an optional filter by type and an optional order by rating (highest or lowest first; items without a rating last).
 
 There are no other features.
 

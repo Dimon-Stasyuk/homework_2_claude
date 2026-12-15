@@ -151,13 +151,27 @@ paths:
         order changes only the order: `totalItems`, `totalPages` and the
         response shape stay the same. It combines with the `status` filter.
 
+        **Filter by type.** With `type`, the list holds only the items of
+        that type. The filter changes only which items the list contains: the
+        order stays the same, `totalItems` and `totalPages` count only the
+        items of that type, and the response does not repeat the type. It
+        combines with the `status` filter and with `sort` and `order`; for
+        example, `type=book&status=completed&sort=rating` returns completed
+        books, highest rating first. No item of the type returns an empty
+        `items` list.
+
         The request answers 400 when:
 
         - `sort` has a value other than `rating`;
         - `order` has a value other than `desc` or `asc`;
-        - `sort` or `order` is empty (`sort=`, `order=`);
-        - `sort` or `order` is sent more than once, also with the same value;
-        - the value is not in lower case (`sort=Rating`, `order=DESC`);
+        - `type` has a value other than `book`, `movie`, `series` or `game`;
+        - `sort`, `order` or `type` is empty (`sort=`, `order=`, `type=`);
+        - `sort`, `order` or `type` is sent more than once, also with the
+          same value;
+        - the value is not in lower case (`sort=Rating`, `order=DESC`,
+          `type=Book`);
+        - `type` has whitespace around the value (`type=%20book`): it is not
+          trimmed;
         - `order` is sent without `sort=rating`.
       operationId: listMedia
       parameters:
@@ -166,6 +180,13 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: |
+            Return only items of this type. One type per request. Combines
+            with `status`, `sort` and `order` and does not change the order.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: page
           in: query
           schema:
