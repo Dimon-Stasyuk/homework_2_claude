@@ -56,4 +56,3 @@ The product owner has not decided these yet. The current behaviour is listed for
 4. **PATCH with only `rating`** on a non-completed item: reject, or mark the item completed? Now: 400.
 5. **Client-set `completedAt`** (for something finished in the past): allowed? Now: not possible.
 6. **Unknown query parameters** on `GET /media`: ignore or reject with 400? Now: ignored.
-7. **Next goal** for the product: not defined.
