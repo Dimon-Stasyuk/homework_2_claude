@@ -142,6 +142,23 @@ paths:
         Requires the `session` cookie. Returns one page of the user's items,
         newest first. Unknown query parameters are ignored. A page past the
         last one returns an empty `items` list.
+
+        **Order by rating.** With `sort=rating`, items with a rating come
+        first, ordered by `order` (default `desc`: 5 → 1; `asc`: 1 → 5).
+        Items without a rating (`planned`, `in_progress`, and `completed`
+        without a rating) come last in both directions. Items with the same
+        rating, and items without a rating, are ordered newest first. The
+        order changes only the order: `totalItems`, `totalPages` and the
+        response shape stay the same. It combines with the `status` filter.
+
+        The request answers 400 when:
+
+        - `sort` has a value other than `rating`;
+        - `order` has a value other than `desc` or `asc`;
+        - `sort` or `order` is empty (`sort=`, `order=`);
+        - `sort` or `order` is sent more than once, also with the same value;
+        - the value is not in lower case (`sort=Rating`, `order=DESC`);
+        - `order` is sent without `sort=rating`.
       operationId: listMedia
       parameters:
         - name: status
@@ -162,6 +179,24 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sort
+          in: query
+          description: |
+            `rating` orders the items by rating. Without `sort` the list is
+            newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: |
+            Direction of the rating order: `desc` puts the highest rating
+            first, `asc` the lowest. Allowed only with `sort=rating`. Items
+            without a rating come last in both directions.
+          schema:
+            type: string
+            enum: [desc, asc]
+            default: desc
       responses:
         "200":
           description: One page of items.
